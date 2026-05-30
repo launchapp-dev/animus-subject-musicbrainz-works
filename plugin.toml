@@ -1,0 +1,64 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-musicbrainz-works"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "MusicBrainz work search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-musicbrainz-works"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "musicbrainz.work/list",
+  "musicbrainz.work/get",
+  "musicbrainz.work/schema",
+  "health/check",
+]
+subject_kinds = ["musicbrainz.work"]
+
+[[env]]
+key = "MUSICBRAINZ_WORK_QUERY"
+description = "Optional MusicBrainz Lucene work query. Defaults to work:\"Bohemian Rhapsody\"."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_WORK_TYPE"
+description = "Optional MusicBrainz work type filter appended to the work query, such as Song."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_WORK_LANGUAGE"
+description = "Optional ISO 639-3 language filter appended to the work query, such as eng."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_WORK_ISWC"
+description = "Optional ISWC filter appended to the work query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_USER_AGENT"
+description = "Optional meaningful MusicBrainz User-Agent with app and contact information."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_API_URL"
+description = "Optional MusicBrainz API base URL. Defaults to https://musicbrainz.org/ws/2."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_WORK_LOCAL_QUERY"
+description = "Optional local text query applied to works after fetch."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_WORK_LIMIT"
+description = "Optional maximum work count from 1 to 100. Defaults to 25."
+required = false
